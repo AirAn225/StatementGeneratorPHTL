@@ -1,0 +1,186 @@
+/* Основные настройки */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #252b36;
+}
+
+/* Шапка */
+
+header {
+    background: #243b64;
+    color: white;
+    padding: 28px 20px;
+}
+
+.header-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+header p {
+    margin: 0;
+    color: #d3dcec;
+    font-size: 14px;
+}
+
+/* Основная область */
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #697386;
+    line-height: 1.5;
+}
+
+/* Блоки формы */
+
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-section h3 {
+    margin: 0 0 22px;
+    font-size: 18px;
+    color: #243b64;
+}
+
+/* Поля ввода */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dbe5;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+    color: #252b36;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #426bb0;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Два поля в одной строке */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* Кнопка */
+
+.form-footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    background: #315b9b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #244779;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Подвал */
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    color: #929aaa;
+    font-size: 13px;
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    main {
+        margin-top: 25px;
+        padding: 0 12px;
+    }
+
+    .form-section {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+}

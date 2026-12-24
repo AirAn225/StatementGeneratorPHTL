@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Генератор заявлений</title>
+
+    <!-- Основное оформление -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Оформление календаря -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Генератор заявлений</h1>
+            <p>АНОО «Физтех-лицей» им. П.Л. Капицы</p>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="intro">
+            <h2>Заявление на выход из интерната</h2>
+            <p>Заполните необходимые сведения. На основании введённых данных будет сформировано заявление.</p>
+        </div>
+
+        <form id="statementForm">
+
+            <!-- Заявитель -->
+            <section class="form-section">
+
+                <h3>1. Данные заявителя</h3>
+
+                <div class="form-group">
+                    <label for="parentName">Ф.И.О. родителя / законного представителя</label>
+                    <input type="text" id="parentName" placeholder="Иванов Иван Иванович" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentStatus">Статус заявителя</label>
+                    <select id="parentStatus" required>
+                        <option value="">Выберите статус</option>
+                        <option value="мать">Мать</option>
+                        <option value="отец">Отец</option>
+                        <option value="законный представитель">Законный представитель</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Контактный телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (900) 000-00-00" required>
+                </div>
+
+            </section>
+
+            <!-- Ребёнок -->
+            <section class="form-section">
+
+                <h3>2. Данные ребёнка</h3>
+
+                <div class="form-group">
+                    <label for="childName">Ф.И.О. ребёнка</label>
+                    <input type="text" id="childName" placeholder="Иванов Иван Иванович" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="childClass">Класс</label>
+                    <input type="text" id="childClass" placeholder="11А" required>
+                </div>
+
+            </section>
+
+            <!-- Выход -->
+            <section class="form-section">
+
+                <h3>3. Информация о выходе</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="departureDate">Дата выхода</label>
+                        <input type="text" class="date-picker" id="departureDate" placeholder="ДД/ММ/ГГГГ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departureTime">Время выхода</label>
+                        <input type="text" class="time-picker" id="departureTime" placeholder="ЧЧ:ММ" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="returnDate">Дата возвращения</label>
+                        <input type="text" class="date-picker" id="returnDate" placeholder="ДД/ММ/ГГГГ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnTime">Время возвращения</label>
+                        <input type="text" class="time-picker" id="returnTime" placeholder="ЧЧ:ММ" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Причина выхода (в связи с)</label>
+                    <textarea id="reason" rows="3" placeholder="Укажите причину выхода из интерната" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Адрес назначения</label>
+                    <input type="text" id="address" placeholder="Укажите адрес" required>
+                </div>
+
+            </section>
+
+            <!-- Дата заявления -->
+            <section class="form-section">
+
+                <h3>4. Дата составления заявления</h3>
+
+                <div class="form-group">
+                    <label for="applicationDate">Дата заявления</label>
+                    <input type="text" class="date-picker" id="applicationDate" placeholder="ДД/ММ/ГГГГ" required>
+                </div>
+
+            </section>
+
+            <div class="form-footer">
+                <button type="submit" id="generateButton">
+                    Сформировать заявление PDF
+                </button>
+
+                <p id="message"></p>
+            </div>
+
+        </form>
+
+        <footer>
+            <p>Генератор заявлений · 2026</p>
+        </footer>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit/dist/fontkit.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
